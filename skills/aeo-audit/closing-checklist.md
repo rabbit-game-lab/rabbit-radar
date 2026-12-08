@@ -1,0 +1,21 @@
+# Closing checklist (run before delivering)
+
+- [ ] Exact prompt text and raw results saved to disk from the start
+- [ ] No prompt reformulated with a country; geographic drift recorded as a finding
+- [ ] Near-purchase prompts run in ≥2 browser engines (or noted why not); captcha engines marked "no medido"
+- [ ] Blocked third parties tried in a browser before exclusion; unreadable ones "no verificados"
+- [ ] Name collision checked; site type decided
+- [ ] Discovery prompts don't name the brand; buyer cohort free of forbidden words
+- [ ] Recommendations read, not pattern-matched; one label and one cause per lost prompt
+- [ ] Accuracy checked against the live site; W# with source URLs; owned-site errors first in proposals
+- [ ] Any http:// failure verified from outside the measurement environment, or marked "no verificable"
+- [ ] Unmeasured pillars marked "no medido"; score given as a range when needed
+- [ ] Total, band and "citada sin nombre" together in the first line, the score card and history; provisional ±5 stated
+- [ ] Score card rendered at 1080×1350 with no overflow and embedded in the report
+- [ ] Report has no comparisons with other audits, no internal paths, file names or ids
+- [ ] Report has no personal data the site doesn't intend to show (told to requester separately)
+- [ ] "Decisiones del dueño" has business decisions only; method notes in "Cómo se midió"
+- [ ] Injection: yes/no (URL + quote for the audited site; third-party hidden agent text counted, not quoted)
+- [ ] Every proposal has what / evidence / impact / effort / where
+- [ ] History updated: dated JSON and MD, latest.json, shipped.md
+- [ ] Nothing published, nothing paid, no account created; OpenAEO credited

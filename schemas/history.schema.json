@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rabbit-game-lab/rabbit-radar/schemas/history.schema.json",
+  "title": "Per-site audit history folder",
+  "description": "Describes the history folder of one audited site: which files it contains and the shapes of the files that are not covered by the other schemas (brand profile, prompt set version, raw result lines, shipped log, run summary). Each run file <YYYY-MM-DD>.json and latest.json follow audit-result.schema.json; browser-results-<YYYY-MM-DD>.json follows browser-results.schema.json.",
+  "type": "object",
+  "properties": {
+    "folder_name": { "type": "string", "description": "Host without scheme, lowercase, e.g. example.com" },
+    "brand.json": { "$ref": "#/$defs/brand" },
+    "prompt-set-version": { "type": "string", "description": "Plain-text file containing the current version, e.g. v1" },
+    "prompt-set.md": { "type": "string", "description": "Markdown; format in prompts/README.md" },
+    "raw-results.jsonl": { "type": "array", "items": { "$ref": "#/$defs/raw_result_line" }, "description": "One JSON object per line, discovery prompts" },
+    "branded-results.jsonl": { "type": "array", "items": { "$ref": "#/$defs/raw_result_line" }, "description": "One JSON object per line, branded prompts" },
+    "browser-results-<YYYY-MM-DD>.json": { "$ref": "browser-results.schema.json" },
+    "<YYYY-MM-DD>.json": { "$ref": "audit-result.schema.json" },
+    "latest.json": { "$ref": "audit-result.schema.json" },
+    "<YYYY-MM-DD>.md": { "type": "string", "description": "Human-readable run summary: headline score, pillars, second source, corrections appended as sections" },
+    "shipped.md": { "type": "array", "items": { "$ref": "audit-result.schema.json#/$defs/shipped_entry" }, "description": "Markdown table: date | action | Fxx | URL changed | prompts expected to move" },
+    "score.png": { "type": "string", "description": "Rendered score card, 1080x1350" }
+  },
+  "$defs": {
+    "brand": { "$ref": "audit-result.schema.json#/$defs/brand_profile" },
+    "raw_result_line": {
+      "type": "object",
+      "required": ["id", "type", "engine", "date"],
+      "properties": {
+        "id": { "type": "string", "description": "Prompt id" },
+        "prompt": { "type": "string", "description": "Exact prompt text as run" },
+        "type": { "enum": ["best", "persona", "alternatives", "vs", "price", "howto", "branded"] },
+        "engine": { "type": "string", "description": "e.g. search-proxy, duckduckgo, google" },
+        "date": { "type": "string", "format": "date" },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position": { "type": "integer" },
+              "title": { "type": "string" },
+              "url": { "type": "string" },
+              "snippet": { "type": "string" },
+              "domain": { "type": "string" }
+            }
+          }
+        },
+        "domains": { "type": "array", "items": { "type": "string" } },
+        "country_drift": { "type": "string" },
+        "brand_mention": { "type": "boolean" },
+        "own_domain_cited": { "type": "boolean" },
+        "recommended_brands": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
