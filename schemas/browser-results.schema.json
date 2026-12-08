@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rabbit-game-lab/rabbit-radar/schemas/browser-results.schema.json",
+  "title": "Browser second-source results",
+  "description": "Phase 2 output: near-purchase prompts run verbatim in public search engines with a logged-out browser, plus third-party pages that the automated fetch could not read. Kept as a separate series from the web search proxy.",
+  "type": "object",
+  "required": ["date", "engine_status", "prompts"],
+  "properties": {
+    "date": { "type": "string", "format": "date" },
+    "engine_status": {
+      "type": "object",
+      "description": "Engine → ok | partial | no medido (captcha) | blocked. e.g. duckduckgo, google",
+      "additionalProperties": { "type": "string" }
+    },
+    "prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "prompt", "engines"],
+        "properties": {
+          "id": { "type": "string" },
+          "prompt": { "type": "string", "description": "Exact text, identical to the prompt set" },
+          "engines": {
+            "type": "object",
+            "description": "Engine → result",
+            "additionalProperties": { "$ref": "#/$defs/engine_result" }
+          }
+        }
+      }
+    },
+    "branded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string" },
+          "engine": { "type": "string" },
+          "top10": { "type": "array", "items": { "type": "string" } },
+          "own_domain_position": { "type": ["integer", "null"] },
+          "collisions": { "type": "array", "items": { "type": "string" } },
+          "ads": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "third_parties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "loaded"],
+        "properties": {
+          "url": { "type": "string" },
+          "loaded": { "type": "boolean" },
+          "status": { "type": ["integer", "string"] },
+          "reason": { "type": "string", "description": "Why it did not load (403, bot challenge, empty JS page)" },
+          "names_brand": { "type": ["boolean", "null"], "description": "null = no verificado" },
+          "competitors_named": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "hidden_ai_text": {
+      "type": "object",
+      "properties": {
+        "third_party_sites": { "type": "integer" },
+        "third_party_domains": { "type": "array", "items": { "type": "string" } },
+        "search_engine_pages": { "type": "boolean", "description": "Method note only; never quoted" }
+      }
+    },
+    "site_reachability": {
+      "type": "object",
+      "properties": {
+        "loaded_in_browser": { "type": "boolean" },
+        "external_read_attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "service": { "type": "string", "description": "reader proxy, public DoH resolver, header checker" },
+              "result": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "engine_result": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string" },
+        "top10": { "type": "array", "items": { "type": "string" } },
+        "brand_position": { "type": ["integer", "null"] },
+        "brand_mentioned": { "type": "boolean" },
+        "brand_recommended": { "type": "boolean" },
+        "own_domain_cited": { "type": "boolean" },
+        "cited_unnamed": { "type": "boolean" },
+        "ai_summary_present": { "type": "boolean" },
+        "ai_summary_brands": { "type": "array", "items": { "type": "string" } },
+        "ai_summary_sources": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

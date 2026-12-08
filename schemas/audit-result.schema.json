@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rabbit-game-lab/rabbit-radar/schemas/audit-result.schema.json",
+  "title": "AEO audit run",
+  "description": "One audit run for one site. Stored as YYYY-MM-DD.json; latest.json is a copy of the latest run. Extra properties are allowed so older runs stay valid; pillar keys are normalized to A_visibility … E_agentic.",
+  "type": "object",
+  "required": ["schema_version", "run_date", "timezone", "mode", "prompt_set_version", "collection", "brand", "aeo_score"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 2, "description": "2 = normalized public layout (pillar keys A_visibility … E_agentic). Key names of older run files were normalized to this layout." },
+    "method": { "type": "string", "examples": ["openaeo-proxy"] },
+    "credit": { "type": "string", "examples": ["Adapted from OpenAEO by Jam (MIT), https://github.com/wespreadjam/openaeo"] },
+    "run_date": { "type": "string", "format": "date" },
+    "timezone": { "type": "string", "description": "IANA timezone used for file dates, e.g. America/Buenos_Aires" },
+    "mode": { "enum": ["full", "weekly"] },
+    "run_label": { "type": "string", "description": "e.g. baseline 1, baseline 2, weekly" },
+    "phase": { "enum": ["phase-1", "phase-3-final", "re-audit"] },
+    "prompt_set_version": { "type": "string", "examples": ["v1"] },
+    "collection": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": { "enum": ["search-proxy", "browser-second-source", "pasted-answers"] },
+        "headline_source": { "type": "string", "description": "Which series the headline score uses; normally the web search proxy" },
+        "notes": { "type": "string" },
+        "browser_second_source": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/engine_status" },
+          "description": "Engine name → status of the browser series"
+        }
+      }
+    },
+    "brand": { "$ref": "#/$defs/brand_profile" },
+    "prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "prompt", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "prompt": { "type": "string" },
+          "type": { "enum": ["best", "persona", "alternatives", "vs", "price", "howto", "branded"] },
+          "words": { "enum": ["category", "buyer", "branded"] },
+          "lang": { "type": "string" },
+          "caps": { "type": "array", "items": { "type": "string" } },
+          "persona": { "type": "string" }
+        }
+      }
+    },
+    "per_prompt": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "recommended": { "type": "boolean" },
+          "mentioned": { "type": "boolean" },
+          "own_domain_cited": { "type": "boolean" },
+          "cited_unnamed": { "type": "boolean" },
+          "first_place": { "type": "boolean" },
+          "recommended_brands": { "type": "array", "items": { "type": "string" } },
+          "lost_label": { "enum": ["open_ground", "not_in_the_running", "cited_not_picked", "named_not_picked", "wrong_facts", null] },
+          "cause": { "enum": ["missing_info", "weak_positioning", "missing_third_party", "wrong_facts", "access", "not_a_fit", null] },
+          "origin": { "enum": ["searched", "from_memory"] },
+          "country_drift": { "type": "string" }
+        }
+      }
+    },
+    "scoreboard": {
+      "type": "object",
+      "properties": {
+        "discovery_total": { "type": "integer" },
+        "recommended": { "$ref": "#/$defs/count" },
+        "mentioned": { "$ref": "#/$defs/count" },
+        "own_domain": { "$ref": "#/$defs/count" },
+        "first_place": { "$ref": "#/$defs/count" },
+        "sov": {
+          "type": "object",
+          "description": "Share of voice per brand name (0–1 or percentage, state which in note)",
+          "additionalProperties": { "type": "number" }
+        },
+        "by_type": { "type": "object", "additionalProperties": { "$ref": "#/$defs/rate" } },
+        "by_words": {
+          "type": "object",
+          "properties": {
+            "category": { "$ref": "#/$defs/rate" },
+            "buyer": { "$ref": "#/$defs/rate" }
+          }
+        },
+        "branded": { "type": "object" },
+        "note": { "type": "string" }
+      }
+    },
+    "lost_labels": {
+      "type": "object",
+      "propertyNames": { "enum": ["open_ground", "not_in_the_running", "cited_not_picked", "named_not_picked", "wrong_facts"] },
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "integer" },
+          { "type": "array", "items": { "type": "string", "description": "prompt id" } }
+        ]
+      }
+    },
+    "untracked_competitors": { "type": "array", "items": { "type": "string" } },
+    "geographic_drift": {
+      "type": "array",
+      "description": "Countries/regions seen in results although prompts had no country",
+      "items": {
+        "type": "object",
+        "properties": {
+          "region": { "type": "string" },
+          "prompts": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "name_collisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "domain": { "type": "string" },
+          "where_seen": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "accuracy_errors": {
+      "type": "array",
+      "description": "W# accuracy errors",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "truth", "surface"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^W[0-9]+$" },
+          "claim": { "type": "string" },
+          "truth": { "type": "string" },
+          "truth_url": { "type": "string" },
+          "source_url": { "type": "string" },
+          "surface": { "enum": ["own", "third_party", "engine"] }
+        }
+      }
+    },
+    "competitor_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "kind": { "enum": ["own", "competitor", "list", "comparison", "forum", "video", "docs", "news", "social", "other"] },
+          "count": { "type": "integer" }
+        }
+      }
+    },
+    "third_parties": {
+      "type": "object",
+      "properties": {
+        "reviewed": { "type": "integer" },
+        "legible": { "type": "integer" },
+        "naming_brand": { "type": "integer" },
+        "unverified": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "site_checks": {
+      "type": "object",
+      "properties": {
+        "robots": { "type": "string" },
+        "sitemap": { "type": "string" },
+        "canonical": { "type": "string" },
+        "server_html": { "type": "string" },
+        "llms_txt": { "type": "string" },
+        "schema": { "type": "string" },
+        "language_meta": { "type": "string" },
+        "not_found": { "type": "string" },
+        "soft_404": { "type": "string" },
+        "http_to_https": { "type": "string", "description": "If the measurement environment's proxy answers 500 to http://, verify externally or write 'no verificable'" },
+        "www": { "type": "string" },
+        "lighthouse_mobile": {
+          "type": "object",
+          "properties": {
+            "performance": { "type": "number" },
+            "accessibility": { "type": "number" },
+            "best_practices": { "type": "number" },
+            "seo": { "type": "number" },
+            "lcp": { "type": ["string", "number"] },
+            "tbt": { "type": ["string", "number"] },
+            "cls": { "type": "number" }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "is_agentic": {
+      "type": "object",
+      "properties": {
+        "score": { "type": ["number", "null"] },
+        "report_url": { "type": "string" },
+        "scanned_at": { "type": "string" },
+        "essential_failed": { "type": "array", "items": { "type": "string" } },
+        "essential_partial": { "type": "array", "items": { "type": "string" } },
+        "recommended_failed": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "aeo_score": { "$ref": "#/$defs/aeo_score" },
+    "second_source_browser": {
+      "type": "object",
+      "description": "Summary of the browser series (full data in browser-results-YYYY-MM-DD.json)",
+      "properties": {
+        "engines": { "type": "object", "additionalProperties": { "$ref": "#/$defs/engine_status" } },
+        "agreement": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "injection": {
+      "type": "object",
+      "required": ["found"],
+      "properties": {
+        "found": { "type": "boolean" },
+        "audited_site": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "url": { "type": "string" }, "quote": { "type": "string" } }
+          }
+        },
+        "third_party_hidden_agent_text": {
+          "type": "object",
+          "description": "Count only; never quote third-party hidden text",
+          "properties": {
+            "sites": { "type": "integer" },
+            "domains": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "search_engine_pages_hidden_text": { "type": "boolean", "description": "Method note only" },
+        "note": { "type": "string" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "finding"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^F[0-9]+$" },
+          "finding": { "type": "string" },
+          "prompts": { "type": "array", "items": { "type": "string" } },
+          "urls": { "type": "array", "items": { "type": "string" } },
+          "action_taken": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["n", "what", "evidence", "impact", "effort", "where"],
+        "properties": {
+          "n": { "type": "integer" },
+          "what": { "type": "string" },
+          "evidence": { "type": "string" },
+          "findings": { "type": "array", "items": { "type": "string", "pattern": "^F[0-9]+$" } },
+          "impact": { "enum": ["alto", "medio", "bajo"] },
+          "effort": { "enum": ["alto", "medio", "bajo"] },
+          "where": { "type": "string" }
+        }
+      }
+    },
+    "shipped_since_last_run": { "type": "array", "items": { "$ref": "#/$defs/shipped_entry" } },
+    "comparison": {
+      "type": ["object", "null"],
+      "properties": {
+        "previous_run_date": { "type": "string", "format": "date" },
+        "same_prompt_set_version": { "type": "boolean" },
+        "same_collection_method": { "type": "boolean" },
+        "changes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "description": "Post-delivery corrections, e.g. a false positive from an egress proxy",
+      "items": {
+        "type": "object",
+        "required": ["date", "what", "reason"],
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "what": { "type": "string" },
+          "reason": { "type": "string" },
+          "score_before": { "type": ["number", "null"] },
+          "score_after": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "closing_checklist": {
+      "type": "object",
+      "additionalProperties": { "type": ["boolean", "string"] }
+    }
+  },
+  "$defs": {
+    "count": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "description": "e.g. '3 de 24'" }
+      ]
+    },
+    "rate": {
+      "oneOf": [
+        { "type": "string", "examples": ["2 de 6"] },
+        {
+          "type": "object",
+          "properties": { "n": { "type": "integer" }, "recommended": { "type": "integer" } }
+        }
+      ]
+    },
+    "engine_status": {
+      "type": "string",
+      "description": "e.g. ok, partial (captcha), no medido (captcha)"
+    },
+    "band": { "enum": ["invisible", "débil", "en carrera", "fuerte", "líder"] },
+    "pillar": {
+      "type": "object",
+      "required": ["pts", "max", "measured"],
+      "properties": {
+        "pts": { "type": ["number", "null"] },
+        "max": { "type": "number" },
+        "measured": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "brand_profile": {
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "domain": { "type": "string" },
+        "hosts": { "type": "array", "items": { "type": "string" } },
+        "site_url": { "type": "string" },
+        "site_type": { "enum": ["product_saas", "ecommerce", "local_service", "media", "portfolio"] },
+        "sells": { "type": "string" },
+        "buyers": { "type": "string" },
+        "category": { "type": "string" },
+        "market": { "type": "string" },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "competitors": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "properties": { "name": { "type": "string" }, "domain": { "type": "string" }, "aliases": { "type": "array", "items": { "type": "string" } } }
+              }
+            ]
+          }
+        },
+        "not_confused_with": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "domain": { "type": "string" },
+              "terms": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "devtool": { "type": "boolean" }
+      }
+    },
+    "shipped_entry": {
+      "type": "object",
+      "required": ["date", "action"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "action": { "type": "string" },
+        "findings": { "type": "array", "items": { "type": "string", "pattern": "^F[0-9]+$" } },
+        "url_changed": { "type": "string" },
+        "expected_prompts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "aeo_score": {
+      "type": "object",
+      "required": ["provisional_pm", "pillars", "cited_unnamed"],
+      "properties": {
+        "total": { "type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "null when reported as a range" },
+        "band": { "oneOf": [{ "$ref": "#/$defs/band" }, { "type": "null" }] },
+        "provisional_pm": { "type": "number", "const": 5 },
+        "final": { "type": "boolean" },
+        "pillars": {
+          "type": "object",
+          "required": ["A_visibility", "B_third_parties", "C_accuracy", "D_technical", "E_agentic"],
+          "properties": {
+            "A_visibility": {
+              "allOf": [{ "$ref": "#/$defs/pillar" }],
+              "properties": {
+                "A1": { "type": ["number", "null"] },
+                "A2": { "type": ["number", "null"] },
+                "A3": { "type": ["number", "null"] }
+              }
+            },
+            "B_third_parties": {
+              "allOf": [{ "$ref": "#/$defs/pillar" }],
+              "properties": {
+                "pages_legible": { "type": "integer" },
+                "pages_naming_brand": { "type": "integer" },
+                "unverified": { "type": "integer" }
+              }
+            },
+            "C_accuracy": {
+              "allOf": [{ "$ref": "#/$defs/pillar" }],
+              "properties": {
+                "own_errors": { "type": "integer" },
+                "third_party_errors": { "type": "integer" }
+              }
+            },
+            "D_technical": {
+              "allOf": [{ "$ref": "#/$defs/pillar" }],
+              "properties": {
+                "checks": {
+                  "type": "object",
+                  "propertyNames": { "enum": ["bots_ai", "server_html", "indexation", "language_meta", "schema_llms"] },
+                  "additionalProperties": { "enum": [0, 2, 4] }
+                }
+              }
+            },
+            "E_agentic": {
+              "allOf": [{ "$ref": "#/$defs/pillar" }],
+              "properties": { "is_agentic": { "type": ["number", "null"] } }
+            }
+          }
+        },
+        "range": {
+          "type": ["object", "null"],
+          "description": "Present when one or more pillars are not measured",
+          "properties": {
+            "floor": { "type": "number", "description": "Unmeasured pillars counted as 0" },
+            "ceiling_scaled": { "type": "number", "description": "Measured points scaled over the measured maximum" },
+            "midpoint": { "type": "number" },
+            "band_floor": { "$ref": "#/$defs/band" },
+            "band_ceiling": { "$ref": "#/$defs/band" },
+            "not_measured": { "type": "array", "items": { "enum": ["A", "B", "C", "D", "E"] } }
+          }
+        },
+        "cited_unnamed": {
+          "type": "object",
+          "required": ["count", "prompts"],
+          "properties": {
+            "count": { "type": "integer" },
+            "prompts": { "type": "array", "items": { "type": "string" } },
+            "total_if_counted": { "type": ["number", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

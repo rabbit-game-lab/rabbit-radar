@@ -1,0 +1,65 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#3a1d0a;overflow:hidden;position:relative;
+background:linear-gradient(160deg,#fff7ec 0%,#ffe9d2 55%,#ffd9b3 100%);padding:58px 70px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:0}
+.b1{width:520px;height:520px;right:-170px;top:-170px;background:radial-gradient(circle at 35% 35%,#ffb56b,#ff7a1a 70%);opacity:.9}
+.b2{width:260px;height:260px;left:-90px;bottom:120px;background:#ffc58f;opacity:.55}
+.bun{position:absolute;right:60px;top:60px;width:240px;z-index:2;transform:rotate(-4deg);filter:drop-shadow(5px 0 0 #fff7ec) drop-shadow(-5px 0 0 #fff7ec) drop-shadow(0 5px 0 #fff7ec) drop-shadow(0 -5px 0 #fff7ec) drop-shadow(0 12px 0 rgba(120,40,0,.35))}
+.b3{width:120px;height:120px;right:110px;bottom:260px;border:14px solid #ff9a3d;background:none;opacity:.35}
+.z{position:relative;z-index:1}
+.tag{display:inline-block;background:#3a1d0a;color:#fff3e6;font-size:21px;font-weight:700;letter-spacing:2px;padding:9px 18px;border-radius:30px}
+h1{font-size:62px;line-height:1.02;font-weight:900;margin-top:22px;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:#ff6a00}
+.hero{display:flex;align-items:flex-end;gap:30px;margin:22px 0 24px}
+.big{font-size:220px;font-weight:900;line-height:.82;letter-spacing:-10px;white-space:nowrap;background:linear-gradient(180deg,#ff8a1f,#e24d00);-webkit-background-clip:text;color:transparent}
+.pill{display:inline-block;background:#ff6a00;color:#fff;font-weight:800;font-size:30px;padding:10px 24px;border-radius:40px;transform:rotate(-3deg);margin-bottom:14px;box-shadow:0 8px 0 #c44a00}
+.sub{font-size:21px;color:#8a4a1c;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.c{background:rgba(255,255,255,.78);border-radius:26px;padding:18px 22px;box-shadow:0 6px 0 rgba(196,74,0,.18)}
+.c.w{grid-column:span 2}
+.t{display:flex;justify-content:space-between;align-items:baseline}
+.t b{font-size:25px}.t span{font-size:32px;font-weight:900;color:#e25400}.t span small{font-size:19px;color:#b07a52;font-weight:700}
+.bar{height:14px;background:#ffe3c7;border-radius:10px;margin:12px 0 10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#ffb35c,#ff6a00)}
+.n{font-size:19px;color:#7a4a2a;line-height:1.35}
+.win{margin-top:18px;background:#3a1d0a;color:#fff3e6;border-radius:28px;padding:24px 30px;display:flex;gap:26px}
+.win div{flex:1}.win h3{color:#ffa04d;font-size:22px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.win p{font-size:23px;line-height:1.35}.win strong{color:#ffb56b}
+body{padding-bottom:36px}
+.hero[data-range="true"]{flex-direction:column;align-items:flex-start;gap:18px;margin:60px 0 26px}
+.hero[data-range="true"] .big{font-size:140px;letter-spacing:-6px}
+.hero[data-range="true"]>div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.hero[data-range="true"] .sub{margin-top:0}
+.hero[data-range="true"] .s2{flex-basis:100%}
+.of{font-size:34px;font-weight:800;color:#b45a1c;margin-bottom:10px}
+[data-measured="false"] .t span{font-size:20px;color:#9a6a45;font-weight:800}
+[data-measured="false"] .bar{background:repeating-linear-gradient(45deg,#ffe3c7 0 8px,#fff3e3 8px 16px)}
+[data-measured="false"] .bar i{width:0!important}
+.foot{margin-top:14px;font-size:18px;color:#9a6a45}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<img class="bun" src="rabbit-orange.png" alt=""><div class="z">
+<span class="tag">AEO SCORE · {{DOMAIN_UPPER}} · {{DATE_LABEL}}</span>
+<h1>¿Te encuentran<br>las <em>IAs</em>?</h1>
+<div class="hero" data-range="{{IS_RANGE}}">
+  <div class="big" data-range="{{IS_RANGE}}">{{SCORE}}</div>
+  <div>
+    <div class="pill">{{BAND}}</div>
+    <div class="of">de 100</div>
+    <div class="sub s1">{{STATUS_LINE}}</div>
+    <div class="sub s2">citada sin nombre: {{CITED_UNNAMED}}</div>
+  </div>
+</div>
+<div class="grid">
+  <div class="c w" data-measured="{{A_MEASURED}}"><div class="t"><b>👀 Visibilidad en respuestas</b><span>{{A_PTS}}<small> /40</small></span></div><div class="bar"><i style="width:{{A_PCT}}%"></i></div><div class="n">{{A_NOTE}}</div></div>
+  <div class="c" data-measured="{{B_MEASURED}}"><div class="t"><b>📣 Terceros</b><span>{{B_PTS}}<small> /15</small></span></div><div class="bar"><i style="width:{{B_PCT}}%"></i></div><div class="n">{{B_NOTE}}</div></div>
+  <div class="c" data-measured="{{C_MEASURED}}"><div class="t"><b>🎯 Precisión</b><span>{{C_PTS}}<small> /15</small></span></div><div class="bar"><i style="width:{{C_PCT}}%"></i></div><div class="n">{{C_NOTE}}</div></div>
+  <div class="c" data-measured="{{D_MEASURED}}"><div class="t"><b>⚙️ Técnico</b><span>{{D_PTS}}<small> /20</small></span></div><div class="bar"><i style="width:{{D_PCT}}%"></i></div><div class="n">{{D_NOTE}}</div></div>
+  <div class="c" data-measured="{{E_MEASURED}}"><div class="t"><b>🤖 Agent-ready</b><span>{{E_PTS}}<small> /10</small></span></div><div class="bar"><i style="width:{{E_PCT}}%"></i></div><div class="n">{{E_NOTE}}</div></div>
+</div>
+<div class="win">
+  <div><h3>{{WIN1_TITLE}}</h3><p>{{WIN1_TEXT}}</p></div>
+  <div><h3>{{WIN2_TITLE}}</h3><p>{{WIN2_TEXT}}</p></div>
+</div>
+<div class="foot">0–29 invisible · 30–49 débil · 50–69 en carrera · 70–84 fuerte · 85+ líder · pesos: visib. 40 · terceros 15 · precisión 15 · técnico 20 · is-agentic 10</div>
+</div></body></html>

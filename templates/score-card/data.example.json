@@ -1,0 +1,18 @@
+{
+  "DOMAIN_UPPER": "EXAMPLE.COM",
+  "DATE_LABEL": "8 DIC 2026",
+  "SCORE": "42,0",
+  "IS_RANGE": "false",
+  "BAND": "Débil",
+  "STATUS_LINE": "provisorio ±5 · primera corrida",
+  "CITED_UNNAMED": "0 casos",
+  "A_MEASURED": "true", "A_PTS": "10,0", "A_PCT": 25, "A_NOTE": "Recomendada en 3 de 24 preguntas de discovery",
+  "B_MEASURED": "true", "B_PTS": "3,0", "B_PCT": 20, "B_NOTE": "2 de 20 páginas de terceros legibles la nombran · 4 no verificadas",
+  "C_MEASURED": "true", "C_PTS": "13,5", "C_PCT": 90, "C_NOTE": "1 error propio (precio viejo en schema)",
+  "D_MEASURED": "true", "D_PTS": "14,0", "D_PCT": 70, "D_NOTE": "robots y sitemap bien · precios solo en JS · sin llms.txt",
+  "E_MEASURED": "true", "E_PTS": "7,5", "E_PCT": 75, "E_NOTE": "is-agentic 75/100",
+  "WIN1_TITLE": "Lo que más suma",
+  "WIN1_TEXT": "Entrar en las listas y comparativas que citan las respuestas: visibilidad y terceros.",
+  "WIN2_TITLE": "Lo más rápido",
+  "WIN2_TEXT": "Poner los precios en el HTML del servidor y publicar llms.txt."
+}
