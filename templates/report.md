@@ -9,7 +9,7 @@ Placeholders are in `{{double braces}}`. Delete optional sections that don't app
 ```markdown
 # Auditoría AEO · {{domain}} · {{YYYY-MM-DD}}{{ · re-auditoría si aplica}}
 
-**AEO Score: {{total}} · {{banda}} · provisorio ±5 · citada sin nombre: {{n}} casos{{ → {{total_si_contaran}} si contaran}}**
+**AEO Score: {{total}} · {{banda}} · provisorio ±{{margen}} · citada sin nombre: {{n}} casos{{ → {{total_si_contaran}} si contaran}}**
 {{Si hay pilares no medidos:}} **AEO Score: {{piso}}–{{techo}} · {{banda_piso}}–{{banda_techo}} · no medido: {{pilares}}**
 
 ![AEO Score {{domain}}](score.png)
@@ -98,7 +98,7 @@ Qué conviene trackear y si hay baseline.
 Solo decisiones de negocio (contactar terceros, exponerse, cambiar precios, etc.). Sin notas de método.
 
 ## Cómo se midió
-Proxy de búsqueda (no es la respuesta de un motor de IA). Segunda fuente: navegador sin sesión en {{motores}}; motores no medidos (captcha, bloqueo). Pilares no medidos y por qué. Un sample por pregunta, provisorio ±5. Límites: motores que usan los compradores y esta corrida no midió. Injection: sí/no (URL y cita si es del sitio auditado) · texto oculto para agentes de IA en N sitio(s) de terceros (dominio), no seguido.
+Proxy de búsqueda (no es la respuesta de un motor de IA). Segunda fuente: navegador sin sesión en {{motores}}; motores no medidos (captcha, bloqueo). Pilares no medidos y por qué. Un sample por pregunta, provisorio ±{{margen}} (±5 hasta tener dos baselines). Límites: motores que usan los compradores y esta corrida no midió. Injection: sí/no (URL y cita si es del sitio auditado) · texto oculto para agentes de IA en N sitio(s) de terceros (dominio), no seguido.
 
 ## Crédito
 Método adaptado de OpenAEO by Jam (MIT).

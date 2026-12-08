@@ -8,7 +8,9 @@ An audit is strictly read-only. It never:
 - submits forms, requests demos, or makes payments;
 - contacts anyone (email, comments, outreach);
 - publishes, edits code, or opens PRs/issues on the audited site;
-- installs paid tools or uses paid APIs.
+- buys, subscribes to, or starts a trial of any tool or API.
+
+The audit uses only the tools the operator configured for it (for example, the web search API and a headless browser). Paying for those is the operator's decision, made before the run; the agent never adds a paid service on its own.
 
 Outreach lists and fix drafts are **proposed**, never executed.
 

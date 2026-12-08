@@ -25,8 +25,8 @@ Requires `python3` and a Chrome/Chromium binary on `PATH` (`google-chrome`, `chr
 | `DATE_LABEL` | Run date, e.g. `8 DIC 2026` |
 | `SCORE` | Total with one decimal (`42,0`) or a range (`31,0–58,0`) |
 | `IS_RANGE` | `true` if `SCORE` is a range: the number shrinks and moves above the band row |
-| `BAND` | invisible · débil · en carrera · fuerte · líder (for ranges: the floor's band, explain in `STATUS_LINE`) |
-| `STATUS_LINE` | e.g. `provisorio ±5 · primera corrida` |
+| `BAND` | invisible · débil · en carrera · fuerte · líder. For ranges, both bands: `Débil – En carrera` (same band twice → write it once) |
+| `STATUS_LINE` | e.g. `provisorio ±5 · primera corrida` (use the measured margin once two baselines exist) |
 | `CITED_UNNAMED` | e.g. `0 casos`, `2 casos → 47,3 si contaran` |
 | `A_PTS`…`E_PTS` | Pillar points, or `no medido` |
 | `A_PCT`…`E_PCT` | Bar width 0–100 = points ÷ max × 100 |
@@ -37,4 +37,4 @@ Requires `python3` and a Chrome/Chromium binary on `PATH` (`google-chrome`, `chr
 
 Keep notes to one or two lines per card so nothing overflows. Values are HTML-escaped, except `IS_RANGE` and `*_MEASURED`.
 
-Always show on the card: total, band, "citada sin nombre", and that the score is provisional ±5.
+Always show on the card: total, band, "citada sin nombre", and the provisional margin.

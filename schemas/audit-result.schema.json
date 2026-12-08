@@ -61,7 +61,7 @@
           "recommended_brands": { "type": "array", "items": { "type": "string" } },
           "lost_label": { "enum": ["open_ground", "not_in_the_running", "cited_not_picked", "named_not_picked", "wrong_facts", null] },
           "cause": { "enum": ["missing_info", "weak_positioning", "missing_third_party", "wrong_facts", "access", "not_a_fit", null] },
-          "origin": { "enum": ["searched", "from_memory"] },
+          "origin": { "enum": ["search-proxy", "browser-second-source", "pasted-answers"], "description": "Series this prompt's result came from. Results are never filled from the model's own knowledge." },
           "country_drift": { "type": "string" }
         }
       }
@@ -137,7 +137,7 @@
           "truth": { "type": "string" },
           "truth_url": { "type": "string" },
           "source_url": { "type": "string" },
-          "surface": { "enum": ["own", "third_party", "engine"] }
+          "surface": { "enum": ["own", "third_party", "engine"], "description": "own −1.5, third_party −0.5, engine 0 (recorded only)" }
         }
       }
     },
@@ -384,7 +384,7 @@
       "properties": {
         "total": { "type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "null when reported as a range" },
         "band": { "oneOf": [{ "$ref": "#/$defs/band" }, { "type": "null" }] },
-        "provisional_pm": { "type": "number", "const": 5 },
+        "provisional_pm": { "type": "number", "minimum": 5, "description": "Margin: 5 by default; max(5, |baseline_1 − baseline_2|) once two baselines exist" },
         "final": { "type": "boolean" },
         "pillars": {
           "type": "object",
@@ -410,7 +410,8 @@
               "allOf": [{ "$ref": "#/$defs/pillar" }],
               "properties": {
                 "own_errors": { "type": "integer" },
-                "third_party_errors": { "type": "integer" }
+                "third_party_errors": { "type": "integer" },
+                "engine_errors": { "type": "integer", "description": "Listed as W# but weigh 0 in pillar C" }
               }
             },
             "D_technical": {
@@ -447,6 +448,7 @@
           "properties": {
             "count": { "type": "integer" },
             "prompts": { "type": "array", "items": { "type": "string" } },
+            "series": { "enum": ["search-proxy", "browser-second-source", "pasted-answers"], "description": "Series the count comes from; the headline uses search-proxy" },
             "total_if_counted": { "type": ["number", "null"] }
           }
         }
