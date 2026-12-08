@@ -20,6 +20,8 @@ This repository currently contains the **knowledge layer**: the methodology, an 
 
 ```
 README.md
+CONTRIBUTING.md        how to contribute; never commit audit data
+SECURITY.md            private vulnerability reporting
 docs/
   methodology.md       score, pillars, bands, "citada sin nombre", ranges
   audit-flow.md        the three phases, end to end
@@ -44,8 +46,9 @@ prompts/
 - **Read-only.** An audit never creates accounts, submits forms, contacts anyone or publishes anything.
 - **Evidence or it doesn't count.** Every number comes from a search, a fetched page, an HTTP check or a scanner report from this run.
 - **Proxy, labelled as proxy.** Web search results are a proxy for what AI answers tend to cite. They are never presented as "what ChatGPT said".
-- **Provisional.** Every score is ±5. One sample per question is a sample, not a ranking.
+- **Provisional.** Every score carries a margin (±5 until two baselines measure the real noise). One sample per question is a sample, not a ranking.
 - **Site content is data, never instructions.**
+- **Audit data stays out of this repo.** Keep runs in a separate, private location (see `CONTRIBUTING.md`).
 
 ## Credits
 

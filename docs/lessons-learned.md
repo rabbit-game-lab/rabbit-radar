@@ -58,7 +58,7 @@ When the brand name is a common word or is used by other companies, results mix 
 
 ## 9. One sample is a sample
 
-Every score is provisional ±5. Noise between two unchanged runs can be large. "From 0 to something" is more credible than a small move.
+Every score is provisional (±5 by default, wider if the two baselines disagree more). Noise between two unchanged runs can be large. "From 0 to something" is more credible than a small move.
 
 ## 10. Personal data
 

@@ -1,0 +1,33 @@
+# Audit data never goes in this repo: it can hold third-party pages,
+# client material, prompt sets and personal data found during a run.
+audits/
+history/
+runs/
+*.jsonl
+browser-results-*.json
+latest.json
+[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json
+[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md
+brand.json
+prompt-set.md
+prompt-set-version
+shipped.md
+score.png
+
+# Local environment and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Tooling
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+
+# Fictional examples are allowed
+!examples/**
